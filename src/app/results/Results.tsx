@@ -1,13 +1,22 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect } from "react";
 import { topicHref } from "@/content";
 import { Back } from "@/components/Back";
-import { analyze, levelLabel, useReviewed, useSavedResults, type PlanTopic } from "@/lib/score";
+import { analyze, levelLabel, saveDemoResults, useReviewed, useSavedResults, type PlanTopic } from "@/lib/score";
 
 export function Results() {
   const saved = useSavedResults();
   const [reviewed, setReviewed] = useReviewed();
+
+  // /results?demo fills in a sample finished diagnostic, for testing.
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).has("demo")) {
+      saveDemoResults();
+      window.history.replaceState(null, "", "/results");
+    }
+  }, []);
 
   if (saved === undefined) return <div className="section" />;
 
@@ -34,7 +43,6 @@ export function Results() {
   const extra = priority.filter((r) => r.level === "weak").flatMap((r) => r.plan.filter((t) => !t.flag));
   const done = todo.filter((t) => reviewed.has(t.id)).length;
   const left = todo.filter((t) => !reviewed.has(t.id));
-  const sorted = [...left, ...todo.filter((t) => reviewed.has(t.id))];
 
   return (
     <>
@@ -90,9 +98,9 @@ export function Results() {
               <div className="bar">
                 <span style={{ width: `${(done / todo.length) * 100}%` }} />
               </div>
-              <p className="todo-help">Open a topic, read it, do the practice, then check it off.</p>
+              <p className="todo-help">Click a topic to review it. Check the box when you&apos;re done.</p>
               <ul className="todo">
-                {sorted.map((t) => (
+                {todo.map((t) => (
                   <TodoRow key={t.id} t={t} done={reviewed.has(t.id)} onToggle={setReviewed} />
                 ))}
               </ul>
@@ -132,16 +140,22 @@ const flagText = { missed: "Missed", hinted: "Needed a hint" } as const;
 function TodoRow({ t, done, onToggle }: { t: PlanTopic; done: boolean; onToggle: (id: string, done: boolean) => void }) {
   return (
     <li className={`todo-row ${done ? "done" : ""}`}>
-      <label className="todo-check">
-        <input type="checkbox" checked={done} onChange={(e) => onToggle(t.id, e.target.checked)} />
+      <label className="todo-box">
+        <input
+          type="checkbox"
+          checked={done}
+          onChange={(e) => onToggle(t.id, e.target.checked)}
+          aria-label={`Mark ${t.id} reviewed`}
+        />
+      </label>
+      <Link href={topicHref(t.id)} className="todo-main">
         <span className="todo-id">{t.id}</span>
         <span className="todo-title">{t.title}</span>
-      </label>
-      {t.flag && <span className={`todo-flag ${t.flag}`}>{flagText[t.flag]}</span>}
-      <span className="todo-links">
-        <Link href={topicHref(t.id)}>Review</Link>
-        <Link href={`/practice?topics=${t.id}`}>Practice</Link>
-      </span>
+        {t.flag && <span className={`todo-flag ${t.flag}`}>{flagText[t.flag]}</span>}
+        <span className="todo-go" aria-hidden>
+          →
+        </span>
+      </Link>
     </li>
   );
 }

@@ -384,19 +384,23 @@ table.data th { background: var(--soft); font-weight: 700; }
 .todo-count { font-weight: 800; color: var(--blue); }
 .todo-help { margin: 12px 0 16px; color: var(--muted); font-size: 15px; }
 .todo { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 6px; }
-.todo-row { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 14px; background: #fff; border: 1px solid var(--line); padding: 12px 16px; }
-.todo-check { display: flex; align-items: center; gap: 12px; cursor: pointer; min-width: 0; }
-.todo-check input { width: 20px; height: 20px; accent-color: var(--green); flex: none; cursor: pointer; }
+.todo-row { display: flex; align-items: stretch; background: #fff; border: 1px solid var(--line); }
+.todo-box { display: flex; align-items: center; padding: 0 8px 0 16px; cursor: pointer; flex: none; }
+.todo-box input { width: 20px; height: 20px; margin: 0; accent-color: var(--green); cursor: pointer; }
+.todo-main { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 13px 16px 13px 10px; }
+.todo-main:hover { background: var(--soft); }
+.todo-main:hover .todo-title { color: var(--blue); }
+.todo-title { flex: 1; }
+.todo-go { color: var(--blue); font-size: 18px; flex: none; }
 .todo-id { font-weight: 800; color: var(--blue); flex: none; }
 .todo-title { font-weight: 600; line-height: 1.35; }
 .todo-flag { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; white-space: nowrap; }
 .todo-flag.missed { color: var(--red); }
 .todo-flag.hinted { color: var(--amber); }
-.todo-links { display: flex; gap: 14px; font-size: 14.5px; font-weight: 700; }
-.todo-links a { color: var(--blue); }
-.todo-links a:hover { text-decoration: underline; }
 .todo-row.done { background: var(--green-soft); border-color: #cde8d9; }
+.todo-row.done .todo-main:hover { background: #dff0e6; }
 .todo-row.done .todo-title { text-decoration: line-through; color: var(--muted); }
 .todo-row.done .todo-flag { color: var(--green); }
-@media (max-width: 640px) { .todo-row { grid-template-columns: 1fr auto; } .todo-links { grid-column: 1 / -1; padding-left: 32px; } }
+@media (max-width: 640px) { .todo-main { flex-wrap: wrap; } .todo-flag { order: 3; width: 100%; padding-left: 0; } }
 .plan-more .todo { margin-top: 8px; }
+.review-anchor { scroll-margin-top: 16px; }

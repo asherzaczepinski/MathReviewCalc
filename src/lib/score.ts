@@ -43,6 +43,17 @@ export function saveResults(answers: Answer[]) {
   write(REVIEWED_KEY, null); // a new test means a fresh checklist
 }
 
+// Testing aid: a finished diagnostic with about half right (r = right, h = right with a hint, w = wrong, s = not sure).
+const DEMO = "rrwrwwrshrwhwwswrrrhrwrw";
+export function saveDemoResults() {
+  saveResults(
+    diagnosticQuestions.map((q, i) => {
+      const p = DEMO[i % DEMO.length];
+      return { qid: q.id, topic: q.topic, correct: p === "r" || p === "h", hints: p === "h" ? 1 : 0, skipped: p === "s" };
+    }),
+  );
+}
+
 export function useSavedResults(): Saved | null | undefined {
   const raw = useStored(KEY);
   return useMemo(() => (raw === undefined ? undefined : parse(raw)), [raw]);

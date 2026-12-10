@@ -60,7 +60,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section soft" id="review">
+      <section className="section soft">
         <div className="wrap">
           <p className="eyebrow dark">The review</p>
           <h2>Six units, {topics.length} topics, condensed.</h2>
@@ -68,7 +68,9 @@ export default function Home() {
             Each topic gets the short version: what it is, what to remember, the mistake everyone makes, and one worked
             example you can step through.
           </p>
-          <UnitLadder />
+          <div id="review" className="review-anchor">
+            <UnitLadder />
+          </div>
         </div>
       </section>
 
